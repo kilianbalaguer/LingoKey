@@ -90,10 +90,13 @@ final class KeyboardTests: XCTestCase {
             root.addSubview(bar)
             root.addSubview(keys)
             let window = UIWindow(frame: root.frame)
-            window.overrideUserInterfaceStyle = dark ? .dark : .light
+            root.overrideUserInterfaceStyle = dark ? .dark : .light
             window.addSubview(root)
             window.isHidden = false
+            root.updateTraitsIfNeeded()
             root.layoutIfNeeded()
+            RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+            XCTAssertEqual(keys.traitCollection.userInterfaceStyle, dark ? .dark : .light)
             keys.previewPress(dark ? "e" : "t", expanded: dark)
             let image = UIGraphicsImageRenderer(bounds: root.bounds).image { _ in
                 root.drawHierarchy(in: root.bounds, afterScreenUpdates: true)
