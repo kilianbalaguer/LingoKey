@@ -30,12 +30,6 @@ jobs:
           xcodebuild -project LingoKey.xcodeproj -scheme LingoKey \
             -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build/test \
             CODE_SIGN_IDENTITY=- test
-      - name: Save screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screenshots
-          path: /tmp/keyboard-*.png
       - name: Package IPA
         run: |
           mkdir -p build/Payload
@@ -47,6 +41,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: build-${{ github.run_number }}
         run: |
-          gh release create "$TAG" build/LingoKey.ipa --prerelease \
+          gh release create "$TAG" build/LingoKey.ipa /tmp/keyboard-*.png --prerelease \
             --target "$GITHUB_SHA" --title "Test build ${{ github.run_number }}" \
             --notes "Unsigned IPA. Sign it with your own certificate before installing."
