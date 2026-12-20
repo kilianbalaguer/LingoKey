@@ -6,8 +6,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "2"
     TARGETED_DEVICE_FAMILY: "1"
 targets:
   LingoKey:
@@ -47,8 +47,20 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.balaguer.kilian.lingokey.keyboard
+  KeyboardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests, Keyboard, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.balaguer.kilian.lingokey.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: LingoKey
 schemes:
   LingoKey:
     build:
       targets:
         LingoKey: all
+    test:
+      targets: [KeyboardTests]
