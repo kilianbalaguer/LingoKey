@@ -1,0 +1,6 @@
+*.xcodeproj
+build/
+.DS_Store
+*.p12
+*.mobileprovision
+*.p8

@@ -1,0 +1,54 @@
+name: LingoKey
+options:
+  bundleIdPrefix: com.balaguer.kilian
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  LingoKey:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    info:
+      path: build/App-Info.plist
+      properties:
+        CFBundleDisplayName: LingoKey
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.balaguer.kilian.lingokey
+    dependencies:
+      - target: LingoKeyboard
+  LingoKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Shared]
+    info:
+      path: build/Keyboard-Info.plist
+      properties:
+        CFBundleDisplayName: LingoKey
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.balaguer.kilian.lingokey.keyboard
+schemes:
+  LingoKey:
+    build:
+      targets:
+        LingoKey: all
